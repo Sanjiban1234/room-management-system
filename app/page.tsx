@@ -10,6 +10,7 @@ import ActivityCard from '@/components/public/ActivityCard';
 import Link from 'next/link';
 import { getBlockedDatesSimple } from '@/app/actions/admin';
 import { getPublicHomeSettings, getPublicVolunteers, getTimeSlots } from '@/app/actions/client';
+import { getPublishedContent } from '@/lib/content/dynamic';
 
 // Cache the public page at Vercel's edge and regenerate it at most every five
 // minutes. Admin mutations already call revalidatePath('/'), so content changes
@@ -19,11 +20,12 @@ export const revalidate = 300;
 export default async function Home() {
   // These public, independent reads start together. Bookings are deliberately
   // excluded: the client requests only the selected date when it is needed.
-  const [volunteers, blockedDates, timeSlots, settings] = await Promise.all([
+  const [volunteers, blockedDates, timeSlots, settings, announcementResult] = await Promise.all([
     getPublicVolunteers(),
     getBlockedDatesSimple(),
     getTimeSlots(),
     getPublicHomeSettings(),
+    getPublishedContent('announcements', 3),
   ]);
 
   const isCallForVolunteers = settings.callForVolunteers === 'true';
@@ -31,6 +33,7 @@ export default async function Home() {
   const performanceClosedMessage = settings.performanceRegistrationClosedMessage || 'Performance registration is currently closed.';
   const volunteerTopic = settings.volunteerCallTopic || 'Volunteer Registration';
   const volunteerMessage = settings.volunteerCallMessage || 'We are looking for passionate individuals to join our team. Apply below.';
+  const announcements = announcementResult.items.filter((item) => !item.expiresAt || String(item.expiresAt) >= new Date().toISOString().slice(0, 10));
 
   return (
     <div className="public-site animate-fade-in">
@@ -57,6 +60,7 @@ export default async function Home() {
             />
           </div>
         </section>
+        {announcements.length > 0 && <section className="site-shell announcement-list" aria-label="Club announcements">{announcements.map((announcement) => <article key={announcement.id} className={announcement.priority === 'important' ? 'important' : ''}><strong>{String(announcement.title)}</strong><p>{String(announcement.message)}</p></article>)}</section>}
 
         <section className="site-shell public-section about-preview">
           <div className="about-image"><Image src="/club_lounge_image.png" alt="Music Club space" fill sizes="(max-width: 720px) 100vw, 40vw" style={{ objectFit: 'cover' }} /></div>

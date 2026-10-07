@@ -10,6 +10,7 @@ const links = [
   { href: '/activities', label: 'Activities' },
   { href: '/events', label: 'Events' },
   { href: '/gallery', label: 'Gallery' },
+  { href: '/team', label: 'Team' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];

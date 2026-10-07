@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { logoutAction } from '@/app/actions/auth';
-import { Menu, X, LayoutDashboard, Calendar, Users, UserPlus, Music, Clock, Settings, LogOut } from 'lucide-react';
+import { Menu, X, LayoutDashboard, Calendar, Users, UserPlus, Music, Clock, Settings, LogOut, FileText } from 'lucide-react';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -17,6 +17,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/applicants', label: 'Applicants', icon: <UserPlus size={18} /> },
     { href: '/admin/performances', label: 'Performances', icon: <Music size={18} /> },
     { href: '/admin/blocked-dates', label: 'Blocked Dates', icon: <Clock size={18} /> },
+    { href: '/admin/content', label: 'Public Content', icon: <FileText size={18} /> },
     { href: '/admin/settings', label: 'Settings', icon: <Settings size={18} /> },
   ];
 
