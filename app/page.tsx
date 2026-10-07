@@ -3,6 +3,10 @@ import BookingForm from '@/components/client/BookingForm';
 import ApplicationForm from '@/components/client/ApplicationForm';
 import BookingLookup from '@/components/client/BookingLookup';
 import PerformanceRegistrationButton from '@/components/client/PerformanceRegistrationButton';
+import PublicHeader from '@/components/public/PublicHeader';
+import PublicFooter from '@/components/public/PublicFooter';
+import SectionHeading from '@/components/public/SectionHeading';
+import ActivityCard from '@/components/public/ActivityCard';
 import { getBlockedDatesSimple } from '@/app/actions/admin';
 import { getPublicHomeSettings, getPublicVolunteers, getTimeSlots } from '@/app/actions/client';
 
@@ -28,45 +32,78 @@ export default async function Home() {
   const volunteerMessage = settings.volunteerCallMessage || 'We are looking for passionate individuals to join our team. Apply below.';
 
   return (
-    <div className="container animate-fade-in" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', padding: '1rem' }}>
-
-
-      <main className="flex-col gap-12" style={{ flex: 1, paddingBottom: '4rem' }}>
-
-        {/* Hero Section with Club Image */}
-        <div className="flex-col lg:flex-row hero-container" style={{ minHeight: '400px', marginBottom: '2rem', position: 'relative' }}>
-          
-          <div className="hero-image-wrapper" style={{ flex: 1, position: 'relative', overflow: 'hidden', minHeight: '250px' }}>
+    <div className="public-site animate-fade-in">
+      <PublicHeader />
+      <main>
+        <section className="site-shell hero-section">
+          <div className="hero-copy">
+            <p className="eyebrow">ACEM Music Club</p>
+            <h1>A place to make music, meet people, and take the stage.</h1>
+            <p className="hero-description">Explore the club, reserve practice time, volunteer with the team, or register your next performance.</p>
+            <div className="hero-actions">
+              <a href="#register" className="btn btn-primary">Register / Join</a>
+              <a href="#about" className="btn btn-secondary">Explore the club</a>
+            </div>
+          </div>
+          <div className="hero-image-wrapper">
             <Image
               src="/hero-image.jpg"
-              alt="Music Club"
+              alt="Music Club gathering"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
               style={{ objectFit: 'cover' }}
             />
           </div>
+        </section>
 
-          <div style={{ flex: 1, padding: '3rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', zIndex: 2 }}>
-            <h1 className="text-4xl font-bold" style={{ marginBottom: '1rem', lineHeight: '1.1' }}>Welcome to our <span style={{ color: 'var(--primary-color)' }}>Music Club website</span></h1>
-            <p className="text-lg text-muted" style={{ maxWidth: '400px', marginBottom: '2rem' }}>
-              Systematic room allotment for everyone
-            </p>
-            <div className="flex gap-4 flex-wrap">
-              <a href="#booking" className="btn btn-primary" style={{ padding: '0.75rem 1.5rem', flex: '1 1 auto' }}>Book Now</a>
-              {isCallForVolunteers && <a href="#join-us" className="btn btn-secondary" style={{ padding: '0.75rem 1.5rem', flex: '1 1 auto' }}>{volunteerTopic}</a>}
-              <PerformanceRegistrationButton
-                isRegistrationOpen={isCallForPerformance}
-                closedMessage={performanceClosedMessage}
-              />
-              <a href="#my-booking" className="btn btn-secondary" style={{ padding: '0.75rem 1.5rem', flex: '1 1 auto' }}>My Booking</a>
+        <section id="about" className="site-shell public-section about-preview">
+          <div className="about-image"><Image src="/club_lounge_image.png" alt="Music Club space" fill sizes="(max-width: 720px) 100vw, 40vw" style={{ objectFit: 'cover' }} /></div>
+          <div>
+            <SectionHeading eyebrow="About the club" title="Built around participation, practice, and performance.">
+              This website brings the Music Club&apos;s practical registration tools together with a clearer home for club life. Club history, mission, and team information will be added when confirmed by the club.
+            </SectionHeading>
+            <a href="#activities" className="text-link">Discover club activities <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section id="activities" className="public-section activities-section">
+          <div className="site-shell">
+            <SectionHeading eyebrow="Ways to take part" title="Make the most of your music club.">These are the club activities supported by the current registration system.</SectionHeading>
+            <div className="activity-grid">
+              <ActivityCard icon="◷" title="Practice time">Reserve an available music-room slot and plan your practice session.</ActivityCard>
+              <ActivityCard icon="♪" title="Performances">Register a solo or group performance when the club opens registration.</ActivityCard>
+              <ActivityCard icon="◎" title="Volunteer with us">Apply to support the club&apos;s activities and help the community grow.</ActivityCard>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="flex-col lg:flex-row gap-8 items-start justify-center">
+          <section id="events" className="site-shell public-section placeholder-section">
+            <SectionHeading eyebrow="Events" title="The next chapter is being prepared.">Upcoming events and club announcements will appear here once they are published by the club.</SectionHeading>
+          </section>
 
-          {/* Booking Section */}
+          <section id="gallery" className="site-shell public-section gallery-preview">
+            <div><SectionHeading eyebrow="Club highlights" title="Moments made together.">A full gallery will be introduced as official club photographs become available.</SectionHeading></div>
+            <div className="gallery-image"><Image src="/club_lounge_image.png" alt="Music Club lounge" fill sizes="(max-width: 720px) 100vw, 50vw" style={{ objectFit: 'cover' }} /></div>
+          </section>
+
+          <section id="stories" className="site-shell public-section placeholder-section">
+            <SectionHeading eyebrow="Stories" title="News, recaps, and member moments.">Stories and announcements will be published here in a future update.</SectionHeading>
+          </section>
+
+        <section id="register" className="registration-intro">
+          <div className="site-shell registration-intro-inner">
+            <div><p className="eyebrow">Get involved</p><h2>Register / Join the Club</h2><p>Use the existing club system to reserve a room slot, apply as a volunteer, or register a performance.</p></div>
+            <div className="registration-intro-actions">
+              <a href="#booking" className="btn btn-primary">Book a room slot</a>
+              <PerformanceRegistrationButton isRegistrationOpen={isCallForPerformance} closedMessage={performanceClosedMessage} />
+              <a href="#booking-status" className="btn btn-secondary">Manage a booking</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="site-shell registration-area">
+          <div className="flex-col lg:flex-row gap-8 items-start justify-center">
           <div id="booking" className="glass-panel" style={{ padding: '2.5rem', width: '100%', maxWidth: '600px' }}>
             <div className="text-center" style={{ marginBottom: '2rem' }}>
               <div style={{ fontSize: '1.5rem', display: 'inline-block', padding: '0.5rem', borderRadius: 'var(--radius-sm)', backgroundColor: 'rgba(52, 152, 219, 0.1)', color: 'var(--primary-color)', marginBottom: '1rem' }}>📅</div>
@@ -91,19 +128,14 @@ export default async function Home() {
               <ApplicationForm />
             </div>
           )}
+          </div>
 
-        </div>
-
-        {/* Booking Lookup Section */}
-        <div id="my-booking" className="flex justify-center" style={{ marginTop: '2rem' }}>
+        <div id="booking-status" className="flex justify-center" style={{ marginTop: '2rem' }}>
           <BookingLookup />
         </div>
-
+        </section>
       </main>
-
-      <footer className="text-center text-muted" style={{ padding: '2rem', borderTop: '1px solid var(--border-color)', marginTop: 'auto' }}>
-        <p>&copy; 2026 MEC . All rights reserved.</p>
-      </footer>
+      <PublicFooter />
     </div>
   );
 }

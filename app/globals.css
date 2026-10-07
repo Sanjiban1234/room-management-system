@@ -325,6 +325,62 @@ a:hover {
 .flex-wrap { flex-wrap: wrap; }
 .flex-1 { flex: 1; }
 
+/* Public Music Club foundation */
+.public-site { min-height: 100vh; background: #fcfcfb; }
+.site-shell { width: min(1160px, calc(100% - 2rem)); margin: 0 auto; }
+.public-header { position: sticky; top: 0; z-index: 40; background: rgba(252, 252, 251, 0.94); border-bottom: 1px solid rgba(23, 23, 23, 0.08); backdrop-filter: blur(14px); }
+.header-inner { min-height: 76px; display: flex; align-items: center; gap: 1.5rem; }
+.club-brand { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--text-main); text-decoration: none; line-height: 1; flex-shrink: 0; }
+.club-brand strong { display: block; font-size: 1rem; letter-spacing: -0.04em; }
+.club-brand small { display: block; color: var(--text-secondary); font-size: 0.63rem; letter-spacing: 0.13em; margin-top: 0.28rem; }
+.brand-mark { width: 35px; height: 35px; display: grid; place-items: center; background: var(--primary); border-radius: 50%; color: white; font-size: 1.2rem; }
+.desktop-nav { display: flex; justify-content: center; gap: clamp(0.75rem, 1.7vw, 1.4rem); margin-left: auto; }
+.desktop-nav a { color: #52525b; font-size: 0.86rem; font-weight: 500; }
+.desktop-nav a:hover { color: var(--primary); opacity: 1; }
+.header-cta { margin-left: 0.35rem; white-space: nowrap; padding: 0.62rem 1rem; font-size: 0.85rem; }
+.mobile-menu-button { display: none; margin-left: auto; padding: 0.45rem; border: 0; background: transparent; color: var(--primary); cursor: pointer; }
+.mobile-nav { display: none; }
+.hero-section { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; padding: clamp(3.5rem, 8vw, 7rem) 0; }
+.hero-copy { max-width: 620px; }
+.eyebrow { color: var(--accent-color); text-transform: uppercase; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.14em; margin-bottom: 1rem; }
+.hero-copy h1 { font-size: clamp(2.7rem, 5.5vw, 5.2rem); line-height: 0.98; letter-spacing: -0.065em; max-width: 680px; }
+.hero-description { max-width: 540px; color: var(--text-secondary); font-size: clamp(1rem, 1.6vw, 1.14rem); margin-top: 1.5rem; }
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
+.hero-image-wrapper, .about-image, .gallery-image { position: relative; overflow: hidden; border-radius: 18px; }
+.hero-image-wrapper { min-height: clamp(370px, 45vw, 560px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.13); }
+.public-section { padding: clamp(4rem, 8vw, 7.5rem) 0; }
+.section-heading { max-width: 660px; }
+.section-heading h2, .registration-intro h2 { font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.05; letter-spacing: -0.055em; }
+.section-heading > p:not(.eyebrow) { color: var(--text-secondary); margin-top: 1.15rem; font-size: 1.02rem; }
+.about-preview { display: grid; grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+.about-image { min-height: 330px; }
+.text-link { display: inline-flex; margin-top: 1.75rem; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 0.2rem; }
+.activities-section { background: #1d1d20; color: #fff; }
+.activities-section h2 { color: #fff; }
+.activities-section .section-heading > p:not(.eyebrow) { color: #c6c6ca; }
+.activities-section .eyebrow { color: #aaa8ff; }
+.activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.activity-card { padding: 1.6rem; border: 1px solid rgba(255,255,255,0.14); min-height: 220px; display: flex; flex-direction: column; justify-content: end; }
+.activity-icon { font-size: 1.8rem; margin-bottom: auto; color: #aaa8ff; }
+.activity-card h3 { color: #fff; font-size: 1.2rem; }
+.activity-card p { color: #c6c6ca; font-size: 0.94rem; margin-top: 0.55rem; }
+.placeholder-section { border-bottom: 1px solid var(--border-color); }
+.gallery-preview { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+.gallery-image { min-height: 330px; }
+.registration-intro { background: #ecebff; padding: clamp(3rem, 6vw, 5rem) 0; }
+.registration-intro-inner { display: flex; justify-content: space-between; gap: 2rem; align-items: end; }
+.registration-intro p:not(.eyebrow) { max-width: 590px; color: #555466; margin-top: 1rem; }
+.registration-intro-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; flex-shrink: 0; }
+.registration-area { padding-top: 4rem; padding-bottom: 5rem; }
+.public-footer { background: #161618; color: #d5d5d9; padding-top: 4rem; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 2.25rem; }
+.footer-brand { color: #fff; margin-bottom: 1rem; }
+.footer-grid h2 { color: #fff; font-size: 0.88rem; letter-spacing: 0; margin-bottom: 0.9rem; }
+.footer-grid p, .footer-grid a { color: #aaaab0; font-size: 0.87rem; display: block; max-width: 290px; }
+.footer-grid a { margin-bottom: 0.55rem; }
+.footer-grid a:hover { opacity: 1; color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 3rem; padding: 1.25rem 0; color: #85858c; font-size: 0.78rem; }
+
 .responsive-header {
   display: flex;
   flex-direction: column;
@@ -360,4 +416,20 @@ a:hover {
     padding: 0.65rem 1rem;
     font-size: 0.9rem;
   }
+
+  .site-shell { width: min(100% - 1.5rem, 1160px); }
+  .header-inner { min-height: 65px; }
+  .desktop-nav, .header-cta { display: none; }
+  .mobile-menu-button { display: inline-flex; }
+  .mobile-nav { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem; border-top: 1px solid var(--border-color); background: #fff; box-shadow: 0 12px 22px rgba(0,0,0,.08); }
+  .mobile-nav a:not(.btn) { padding: 0.7rem 0.75rem; font-weight: 600; }
+  .mobile-nav .btn { margin-top: 0.45rem; }
+  .hero-section, .about-preview, .gallery-preview { grid-template-columns: 1fr; }
+  .hero-section { padding-top: 3rem; }
+  .hero-image-wrapper { min-height: 320px; grid-row: 1; }
+  .hero-copy { grid-row: 2; }
+  .about-image, .gallery-image { min-height: 260px; }
+  .activity-grid, .footer-grid { grid-template-columns: 1fr; }
+  .activity-card { min-height: 180px; }
+  .registration-intro-inner { align-items: flex-start; flex-direction: column; }
 }
