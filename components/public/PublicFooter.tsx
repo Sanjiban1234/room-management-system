@@ -10,17 +10,17 @@ export default function PublicFooter() {
         </div>
         <div>
           <h2>Explore</h2>
-          <a href="#about">About</a><a href="#activities">Activities</a><a href="#events">Events</a><a href="#stories">Stories</a>
+          <Link href="/about">About</Link><Link href="/activities">Activities</Link><Link href="/events">Events</Link><Link href="/blog">Blog</Link>
         </div>
         <div>
           <h2>Participate</h2>
-          <a href="#register">Register / Join</a>
+          <Link href="/register">Register / Join</Link>
           <Link href="/performance-registration">Performance registration</Link>
-          <a href="#booking-status">Booking status</a>
+          <Link href="/#booking-status">Booking status</Link>
         </div>
         <div>
           <h2>Stay connected</h2>
-          <p>Official email and social links need confirmation from the club.</p>
+          <p>Official email and social links need confirmation from the club.</p><Link href="/contact">Contact details</Link>
         </div>
       </div>
       <div className="site-shell footer-bottom">© {new Date().getFullYear()} ACEM Music Club. All rights reserved.</div>
