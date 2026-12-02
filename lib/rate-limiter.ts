@@ -32,7 +32,8 @@ interface RateLimitResult {
 /**
  * Checks if a specific action by a specific identifier is within the rate limit.
  * Uses a Firestore transaction to ensure atomic updates and safe parallel execution.
- * Fails open if Firebase is not properly initialized or operational.
+ * Fails closed if its backing store is unavailable. Abuse controls must not
+ * silently disappear during a Firestore outage.
  * 
  * @param action Name of the action (e.g. 'booking', 'login')
  * @param identifier Unique identifier for the client (e.g. IP address or email)
@@ -45,16 +46,16 @@ export async function checkRateLimit(
   limit: number,
   windowMs: number
 ): Promise<RateLimitResult> {
-  const fallbackResult = { allowed: true, remaining: limit, resetTime: Date.now() + windowMs };
+  const fallbackResult = { allowed: false, remaining: 0, resetTime: Date.now() + windowMs };
 
   // Fail-open check: make sure Firestore is initialized and db object is fully operational
   try {
     if (!db || typeof db.collection !== 'function') {
-      console.warn(`[RateLimiter] Firestore is not initialized or accessible. Action: ${action}, Identifier: ${identifier}. Failing open.`);
+      console.warn(`[RateLimiter] Firestore is not initialized or accessible. Action: ${action}, Identifier: ${identifier}. Denying request.`);
       return fallbackResult;
     }
   } catch (error) {
-    console.warn(`[RateLimiter] Error checking Firestore db instance availability. Action: ${action}, Identifier: ${identifier}. Failing open. Details:`, error);
+    console.warn(`[RateLimiter] Error checking Firestore db instance availability. Action: ${action}, Identifier: ${identifier}. Denying request. Details:`, error);
     return fallbackResult;
   }
 

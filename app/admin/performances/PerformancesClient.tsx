@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { deleteAllPerformanceRegistrations } from '@/app/actions/admin';
-import * as XLSX from 'xlsx';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 
 const COLORS = ['#171717', '#6366f1', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6'];
@@ -35,10 +34,11 @@ export default function PerformancesClient({ initialRegistrations }: { initialRe
       };
     });
 
-    const worksheet = XLSX.utils.json_to_sheet(dataToExport);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Performances');
-    XLSX.writeFile(workbook, 'Performance_Registrations.xlsx');
+    const columns = Object.keys(dataToExport[0] || {});
+    const escape = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+    const csv = [columns.join(','), ...dataToExport.map((row) => columns.map((column) => escape(row[column as keyof typeof row])).join(','))].join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a'); link.href = url; link.download = 'Performance_Registrations.csv'; link.click(); URL.revokeObjectURL(url);
   };
 
   const handleDeleteAll = async () => {

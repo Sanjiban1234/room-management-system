@@ -5,8 +5,11 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Slot Selection & Volunteer Booking",
-  description: "A premium slot allocation and volunteer management system.",
+  title: {
+    default: "Music Club | ACEM",
+    template: "%s | Music Club",
+  },
+  description: "Discover the ACEM Music Club and take part through our club registration system.",
 };
 
 export default function RootLayout({

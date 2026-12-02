@@ -1,20 +1,13 @@
 rules_version = '2';
 
+// Firestore is intentionally server-only. The application uses server actions
+// and API routes with the Firebase Admin SDK; that SDK bypasses these rules.
+// Do not add broad client rules here—public reads are deliberately filtered by
+// server-side code and sensitive collections contain personal information.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // -------------------------------------------------------------------------------- //
-    // 🛡️ ADMIN SDK EXCLUSIVE ARCHITECTURE                                              //
-    //                                                                                  //
-    // This application strictly uses the Firebase Admin SDK on the Next.js Server.     //
-    // The Admin SDK automatically bypasses ALL security rules here.                    //
-    //                                                                                  //
-    // Therefore, the safest rule for the frontend is to deny ALL read/write requests.  //
-    // This guarantees that even if a hacker finds your project ID, they absolutely     //
-    // cannot query or modify your database from a browser or script.                   //
-    // -------------------------------------------------------------------------------- //
-    
     match /{document=**} {
-      allow read, write: if false; 
+      allow read, write: if false;
     }
   }
 }

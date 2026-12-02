@@ -6,9 +6,8 @@ import { getClientIp, checkRateLimit } from '@/lib/rate-limiter';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  // 🛡️ SECURITY: Disable this endpoint in production unless explicitly allowed.
-  // Set ALLOW_SETUP=true in your environment ONLY during initial setup, then remove it.
-  if (process.env.NODE_ENV === 'production' && process.env.ALLOW_SETUP !== 'true') {
+  // Setup with a known password must never be reachable in production.
+  if (process.env.NODE_ENV === 'production') {
     return NextResponse.json(
       { error: 'This endpoint is disabled in production.' },
       { status: 403 }

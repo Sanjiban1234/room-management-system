@@ -80,14 +80,14 @@ export default function VolunteersClient({ initialVolunteers }: { initialVolunte
         <div className="flex gap-2">
           <input 
             type="file" 
-            accept=".xlsx, .xls" 
+            accept=".csv"
             ref={fileInputRef} 
             onChange={handleImport} 
             style={{ display: 'none' }} 
             id="excel-upload"
           />
           <Button variant="secondary" onClick={() => document.getElementById('excel-upload')?.click()}>
-            Import from Excel
+            Import CSV
           </Button>
           <Button onClick={() => setShowAddForm(!showAddForm)}>
             {showAddForm ? 'Cancel' : 'Add Volunteer'}
