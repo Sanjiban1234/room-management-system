@@ -6,7 +6,7 @@ import { db } from '@/lib/firebase';
 import { contentKindSchema, contentSchemas, type ContentKind } from '@/lib/content/dynamic';
 
 async function ensureAdmin() { if (!await getSession()) throw new Error('Unauthorized'); }
-const paths = ['/', '/events', '/blog', '/gallery', '/team', '/admin/content'];
+const paths = ['/', '/about', '/activities', '/register', '/events', '/blog', '/gallery', '/team', '/admin/content'];
 const refresh = () => paths.forEach((path) => revalidatePath(path));
 
 export async function getAdminContent(kind: ContentKind) { await ensureAdmin(); const valid = contentKindSchema.parse(kind); const snapshot = await db.collection(valid).limit(100).get(); return snapshot.docs.map((doc: any) => ({ id: doc.id, ...doc.data() })); }

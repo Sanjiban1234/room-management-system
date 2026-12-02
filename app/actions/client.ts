@@ -181,9 +181,9 @@ export async function getPublicHomeSettings() {
   }
 }
 
-export async function getBookingsByPhone(phone: string) {
-  if (!phone || phone.trim().length < 7) {
-    return { success: false, error: 'Please enter a valid phone number.' };
+export async function getBookingByIdAndPhone(bookingId: string, phone: string) {
+  if (!bookingId || bookingId.length > 128 || !phone || phone.trim().length < 7) {
+    return { success: false, error: 'Please enter a valid booking ID and phone number.' };
   }
 
   const ip = await getClientIp();
@@ -195,27 +195,16 @@ export async function getBookingsByPhone(phone: string) {
   try {
     // Note: orderBy('date') combined with where('phone') needs a composite index.
     // Sort in JS to avoid requiring index setup.
-    const snapshot = await db
-      .collection('bookings')
-      .where('phone', '==', phone.trim())
-      .get();
-
-    if (snapshot.empty) {
+    const bookingDocument = await db.collection('bookings').doc(bookingId.trim()).get();
+    if (!bookingDocument.exists || bookingDocument.data()?.phone !== phone.trim()) {
       return { success: true, bookings: [] };
     }
 
     // Fetch all volunteers once for join
-    const volunteersSnapshot = await db.collection('volunteers').get();
-    const volunteersMap = new Map<string, any>();
-    volunteersSnapshot.docs.forEach((doc: any) => {
-      volunteersMap.set(doc.id, { id: doc.id, ...doc.data() });
-    });
-
-    const bookings = snapshot.docs
-      .map((doc: any) => {
-        const data = doc.data();
-        return {
-          id: doc.id,
+    const data = bookingDocument.data()!;
+    const volunteer = data.volunteerId ? await db.collection('volunteers').doc(data.volunteerId).get() : null;
+    const bookings = [{
+          id: bookingDocument.id,
           clientName: data.clientName,
           faculty: data.faculty,
           batch: data.batch,
@@ -223,15 +212,13 @@ export async function getBookingsByPhone(phone: string) {
           date: data.date,
           timeSlot: data.timeSlot,
           status: data.status || 'active',
-          volunteerName: data.volunteerId ? (volunteersMap.get(data.volunteerId)?.name || 'Unknown') : 'Unknown',
+          volunteerName: volunteer?.data()?.name || 'Unknown',
           createdAt: data.createdAt,
-        };
-      })
-      .sort((a: { date: string }, b: { date: string }) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0)); // newest first
+        }];
 
     return { success: true, bookings };
   } catch (error) {
-    console.error('getBookingsByPhone error:', error);
+    console.error('getBookingByIdAndPhone error:', error);
     return { success: false, error: 'An error occurred. Please try again.' };
   }
 }

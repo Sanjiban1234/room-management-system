@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { getBookingsByPhone, cancelBookingByPhone } from '@/app/actions/client';
+import { getBookingByIdAndPhone, cancelBookingByPhone } from '@/app/actions/client';
 import { hasBookingPassed } from '@/lib/utils';
 
 type Booking = {
@@ -61,6 +61,7 @@ function StatusBadge({ status, date, timeSlot }: { status: string; date: string;
 
 export default function BookingLookup() {
   const [phone, setPhone] = useState('');
+  const [bookingId, setBookingId] = useState('');
   const [bookings, setBookings] = useState<Booking[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [lookupPending, startLookup] = useTransition();
@@ -71,7 +72,7 @@ export default function BookingLookup() {
     setError(null);
     setCancelError(null);
     startLookup(async () => {
-      const result = await getBookingsByPhone(phone);
+      const result = await getBookingByIdAndPhone(bookingId, phone);
       if (result.success) {
         setBookings(result.bookings ?? []);
       } else {
@@ -104,10 +105,11 @@ export default function BookingLookup() {
       <div className="text-center" style={{ marginBottom: '2rem' }}>
         <div style={{ fontSize: '1.5rem', display: 'inline-block', padding: '0.5rem', borderRadius: 'var(--radius-sm)', backgroundColor: 'rgba(155, 89, 182, 0.1)', color: '#9b59b6', marginBottom: '1rem' }}>🔍</div>
         <h2 className="text-2xl font-bold" style={{ marginBottom: '0.5rem' }}>Check Your Booking</h2>
-        <p className="text-muted">Enter the phone number you used to book and view or cancel your sessions.</p>
+        <p className="text-muted">Enter your booking ID and the phone number used to book to view or cancel your session.</p>
       </div>
 
       <div className="flex gap-3 items-end" style={{ marginBottom: '1.5rem' }}>
+        <div style={{ flex: 1 }}><Input label="Booking ID" value={bookingId} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setBookingId(e.target.value.trim())} /></div>
         <div style={{ flex: 1 }}>
           <Input
             label="Phone Number"
@@ -122,7 +124,7 @@ export default function BookingLookup() {
         </div>
         <Button
           onClick={handleLookup}
-          disabled={lookupPending || phone.length < 7}
+          disabled={lookupPending || phone.length < 7 || bookingId.length < 8}
           style={{ whiteSpace: 'nowrap', padding: '0.65rem 1.5rem' }}
         >
           {lookupPending ? 'Searching...' : 'Find Bookings'}

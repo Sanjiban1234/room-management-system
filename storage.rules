@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Content uploads are accepted only by the authenticated server endpoint,
+// which uses the Firebase Admin SDK. Admin SDK access bypasses Storage rules.
+// Uploaded images are served through unguessable Firebase download tokens,
+// rather than granting direct client Storage access.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

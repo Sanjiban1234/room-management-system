@@ -31,6 +31,7 @@ yarn-error.log*
 # Firebase Service Accounts & Private Keys (CRITICAL: HIDDEN)
 *.json
 !package.json
+!package-lock.json
 !tsconfig.json
 !next.config.json
 !eslint.config.json
