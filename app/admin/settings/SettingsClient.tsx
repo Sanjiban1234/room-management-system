@@ -1,12 +1,13 @@
 'use client';
 
 import { useTransition, useState } from 'react';
-import { toggleCallForVolunteers, toggleCallForPerformance, updateSystemSetting, updateTimeSlots, updatePerformanceCoordinators } from '@/app/actions/admin';
+import { toggleCallForVolunteers, toggleCallForPerformance, toggleMemberRegistration, updateSystemSetting, updateTimeSlots, updatePerformanceCoordinators } from '@/app/actions/admin';
 import { Button } from '@/components/ui/Button';
 
 export default function SettingsClient({ 
   initialEnabled,
   initialPerformanceEnabled,
+  initialMemberRegistrationEnabled,
   initialTopic,
   initialMessage,
   initialPerformanceClosedMessage,
@@ -15,6 +16,7 @@ export default function SettingsClient({
 }: { 
   initialEnabled: boolean;
   initialPerformanceEnabled: boolean;
+  initialMemberRegistrationEnabled: boolean;
   initialTopic: string;
   initialMessage: string;
   initialPerformanceClosedMessage: string;
@@ -24,6 +26,7 @@ export default function SettingsClient({
   const [isPending, startTransition] = useTransition();
   const [enabled, setEnabled] = useState(initialEnabled);
   const [performanceEnabled, setPerformanceEnabled] = useState(initialPerformanceEnabled);
+  const [memberRegistrationEnabled, setMemberRegistrationEnabled] = useState(initialMemberRegistrationEnabled);
   const [topic, setTopic] = useState(initialTopic);
   const [message, setMessage] = useState(initialMessage);
   const [performanceClosedMessage, setPerformanceClosedMessage] = useState(initialPerformanceClosedMessage);
@@ -83,6 +86,14 @@ export default function SettingsClient({
     });
   };
 
+  const handleMemberRegistrationToggle = () => {
+    const newState = !memberRegistrationEnabled;
+    setMemberRegistrationEnabled(newState);
+    startTransition(() => {
+      toggleMemberRegistration(newState);
+    });
+  };
+
   const handleSaveSettings = async () => {
     setIsSaving(true);
     await updateSystemSetting('volunteerCallTopic', topic);
@@ -127,6 +138,16 @@ export default function SettingsClient({
 
   return (
     <div className="flex-col gap-8">
+      <div className="responsive-header bg-opacity-20 bg-black" style={{ padding: '1.5rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
+        <div>
+          <h3 className="text-lg font-bold">Member Registration</h3>
+          <p className="text-sm text-muted">Allow guests to apply for club membership from the public registration page.</p>
+        </div>
+        <Button onClick={handleMemberRegistrationToggle} variant={memberRegistrationEnabled ? 'secondary' : 'primary'} disabled={isPending} className="w-full sm:w-auto">
+          {memberRegistrationEnabled ? 'Turn Off' : 'Turn On'}
+        </Button>
+      </div>
+
       {/* Call for Performance Toggle */}
       <div className="flex-col gap-4 bg-opacity-20 bg-black" style={{ padding: '1.5rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}>
         <div className="responsive-header">

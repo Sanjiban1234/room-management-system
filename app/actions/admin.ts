@@ -58,6 +58,15 @@ export async function deleteAllVolunteerApplicants() {
   revalidatePath('/admin/applicants');
 }
 
+export async function deleteAllMembershipApplicants() {
+  await ensureAdmin();
+  const snapshot = await db.collection('membershipApplicants').get();
+  const batch = db.batch();
+  snapshot.docs.forEach((doc: any) => batch.delete(doc.ref));
+  await batch.commit();
+  revalidatePath('/admin/members');
+}
+
 export async function getPerformanceRegistrations() {
   await ensureAdmin();
   const snapshot = await db.collection('performanceRegistrations').orderBy('createdAt', 'desc').get();
@@ -101,6 +110,13 @@ export async function toggleCallForVolunteers(enabled: boolean) {
 export async function toggleCallForPerformance(enabled: boolean) {
   await ensureAdmin();
   await updateSystemSetting('callForPerformance', enabled ? 'true' : 'false');
+}
+
+export async function toggleMemberRegistration(enabled: boolean) {
+  await ensureAdmin();
+  await updateSystemSetting('memberRegistrationOpen', enabled ? 'true' : 'false');
+  revalidatePath('/register');
+  revalidatePath('/member-registration');
 }
 
 // Admin Management

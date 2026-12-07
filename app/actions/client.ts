@@ -5,6 +5,7 @@ import { getClientIp, checkRateLimit } from '@/lib/rate-limiter';
 import {
   bookingSchema,
   applicantSchema,
+  membershipApplicationSchema,
   performanceSchema,
   type BookingData,
 } from '@/lib/schemas';
@@ -308,6 +309,44 @@ export async function createVolunteerApplication(data: any) {
   } catch (error) {
     console.error("Volunteer Application Error:", error);
     return { success: false, error: "Submission failed. Please try again later." };
+  }
+}
+
+export async function createMembershipApplication(data: unknown) {
+  try {
+    const registrationSetting = await db.collection('systemSettings').doc('memberRegistrationOpen').get();
+    if (registrationSetting.data()?.value !== 'true') {
+      return { success: false, error: 'We are not recruiting currently' };
+    }
+
+    const ip = await getClientIp();
+    const rateLimit = await checkRateLimit('create_membership_application', ip, 3, 30 * 60 * 1000);
+    if (!rateLimit.allowed) {
+      return { success: false, error: 'Too many application submissions. Please try again after 30 minutes.' };
+    }
+
+    const validated = membershipApplicationSchema.safeParse(data);
+    if (!validated.success) {
+      return { success: false, error: validated.error.issues[0].message };
+    }
+
+    const duplicate = await db.collection('membershipApplicants')
+      .where('collegeMail', '==', validated.data.collegeMail.toLowerCase())
+      .limit(1)
+      .get();
+    if (!duplicate.empty) {
+      return { success: false, error: 'An application with this college email has already been submitted.' };
+    }
+
+    await db.collection('membershipApplicants').doc().set({
+      ...validated.data,
+      collegeMail: validated.data.collegeMail.toLowerCase(),
+      createdAt: new Date().toISOString(),
+    });
+    return { success: true };
+  } catch (error) {
+    console.error('Membership Application Error:', error);
+    return { success: false, error: 'Submission failed. Please try again later.' };
   }
 }
 

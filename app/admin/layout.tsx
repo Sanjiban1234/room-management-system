@@ -15,6 +15,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: '/admin/bookings', label: 'Bookings', icon: <Calendar size={18} /> },
     { href: '/admin/volunteers', label: 'Volunteers', icon: <Users size={18} /> },
     { href: '/admin/applicants', label: 'Applicants', icon: <UserPlus size={18} /> },
+    { href: '/admin/members', label: 'Member Applications', icon: <UserPlus size={18} /> },
     { href: '/admin/performances', label: 'Performances', icon: <Music size={18} /> },
     { href: '/admin/blocked-dates', label: 'Blocked Dates', icon: <Clock size={18} /> },
     { href: '/admin/content', label: 'Public Content', icon: <FileText size={18} /> },

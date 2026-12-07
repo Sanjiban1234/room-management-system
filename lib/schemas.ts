@@ -72,6 +72,19 @@ export const applicantSchema = z.object({
 export type ApplicantData = z.infer<typeof applicantSchema>;
 
 // ---------------------------------------------------------------------------
+// Membership application schema
+// ---------------------------------------------------------------------------
+export const membershipApplicationSchema = z.object({
+  name: nameField,
+  batch: z.string().trim().min(1, 'Batch is required').max(20, 'Batch is too long'),
+  collegeRollNumber: z.string().trim().min(1, 'College roll number is required').max(50, 'College roll number is too long'),
+  collegeMail: collegeEmailField,
+  phone: phoneField,
+});
+
+export type MembershipApplicationData = z.infer<typeof membershipApplicationSchema>;
+
+// ---------------------------------------------------------------------------
 // Performance registration schema (used in PerformanceForm & createPerformanceRegistration)
 // ---------------------------------------------------------------------------
 export const performanceSchema = z.object({
